@@ -50,6 +50,12 @@ func ParsePorts(s string) ([]int, error) {
 				return nil, fmt.Errorf("%q is not a port range", part)
 			}
 			for p := first; p <= last; p++ {
+				if seen[p] {
+					continue
+				}
+				if len(seen) >= MaxPorts {
+					return nil, fmt.Errorf("at most %d ports per service", MaxPorts)
+				}
 				seen[p] = true
 			}
 			continue
@@ -59,6 +65,9 @@ func ParsePorts(s string) ([]int, error) {
 			return nil, fmt.Errorf("%q is not a port", part)
 		}
 		seen[port] = true
+		if len(seen) > MaxPorts {
+			return nil, fmt.Errorf("at most %d ports per service", MaxPorts)
+		}
 	}
 
 	if len(seen) == 0 {
