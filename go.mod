@@ -6,7 +6,7 @@ require (
 	fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4
 	github.com/diamondburned/gotk4/pkg v0.2.2
 	github.com/godbus/dbus/v5 v5.2.4
-	github.com/quic-go/quic-go v0.65.0
+	github.com/quic-go/quic-go v0.67.0
 	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.49.0
 )
