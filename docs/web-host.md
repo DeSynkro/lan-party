@@ -97,16 +97,21 @@ party.example.com {
 }
 ```
 
-Set in `.env`:
+Set in `.env` for Docker:
 
 ```sh
 LANPARTY_WEB_BIND=127.0.0.1
 LANPARTY_WEB_TRUSTED_PROXIES=127.0.0.1/32
 ```
 
+For a native install, set `LANPARTY_WEB_LISTEN=127.0.0.1:8080` in
+`native/web.env` instead of `LANPARTY_WEB_BIND`.
+
 The trusted-proxy setting is what lets the app use `X-Forwarded-For` and
 `X-Forwarded-Proto` for the audit log and secure cookies. Without it those
-headers are ignored.
+headers are ignored. Use the proxy's source CIDR as the app sees it; a host
+proxy forwarding into Docker may appear as the Docker bridge gateway rather
+than `127.0.0.1`.
 
 **nginx:**
 

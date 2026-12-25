@@ -130,8 +130,9 @@ Two supported paths:
 
 1. **Reverse proxy (recommended).** Terminate TLS in Caddy or nginx and forward
    to `127.0.0.1:8080`. Set `LANPARTY_WEB_BIND=127.0.0.1` in `.env` and
-   `LANPARTY_WEB_TRUSTED_PROXIES=127.0.0.1/32` so the audit log sees the real
-   client address. Caddy example:
+   `LANPARTY_WEB_TRUSTED_PROXIES` to the proxy's source CIDR as the container
+   sees it (a host proxy forwarding into Docker may appear as the Docker bridge
+   gateway, not `127.0.0.1`). Caddy example:
 
    ```caddy
    party.example.com {
