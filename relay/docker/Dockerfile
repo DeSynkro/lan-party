@@ -5,7 +5,7 @@
 #
 # The binary is built with CGO_ENABLED=0, so the runtime image needs no libc,
 # shell or package manager.
-FROM busybox:1.36 AS data
+FROM busybox:1.38 AS data
 RUN mkdir -p /data && touch /data/.keep
 
 FROM gcr.io/distroless/static-debian12:nonroot

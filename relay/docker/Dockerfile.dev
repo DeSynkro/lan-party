@@ -12,7 +12,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath \
     -ldflags "-s -w -X github.com/desynkro/lan-party/internal/buildinfo.Version=${VERSION}" \
     -o /out/lan-party-relay ./cmd/lan-party-relay
 
-FROM busybox:1.36 AS data
+FROM busybox:1.38 AS data
 RUN mkdir -p /data && touch /data/.keep
 
 FROM gcr.io/distroless/static-debian12:nonroot
