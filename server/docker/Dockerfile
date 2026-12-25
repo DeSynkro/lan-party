@@ -6,7 +6,7 @@
 #
 # The image is static and runs as a non-root user. Compose overrides the UID
 # and GID to PUID/PGID so the bind-mounted ./data directory is writable.
-FROM golang:1.27-bookworm AS build
+FROM golang:1.27.5-bookworm AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./

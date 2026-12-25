@@ -1,6 +1,6 @@
 module github.com/desynkro/lan-party
 
-go 1.27.4
+go 1.27.5
 
 require (
 	fyne.io/systray v1.12.3-0.20260810170012-af4e8e793ec4

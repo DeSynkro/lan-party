@@ -1,6 +1,6 @@
 # Source-checkout image, built automatically by compose.override.yaml.
 # The release zip uses the prebuilt binary with Dockerfile instead.
-FROM golang:1.27.4 AS build
+FROM golang:1.27.5 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 COPY cmd/lan-party-relay ./cmd/lan-party-relay

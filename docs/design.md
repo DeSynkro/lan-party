@@ -78,7 +78,7 @@ These would count as failures even if the app technically works:
 
 ## Constraints
 
-- Go 1.27.4, pinned in `.tools`, with the module and build caches inside the
+- Go 1.27.5, pinned in `.tools`, with the module and build caches inside the
   project.
 - Go and GTK4 only for the desktop app. The optional 1.3 web host uses Go's
   `net/http` with server-rendered templates. No webview, no npm, no bundled
