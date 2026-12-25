@@ -2,7 +2,7 @@
 # Builds the LAN Party web host release zips.
 #
 # Usage:
-#   VERSION=1.3.0 ARCHES="amd64 arm64" build/web.sh
+#   VERSION=1.3.1 ARCHES="amd64 arm64" build/web.sh
 #   VERSION=dev ARCHES=host build/web.sh
 set -euo pipefail
 

@@ -192,12 +192,12 @@ Use the release helper. It requires a clean `main`, a matching release-notes
 file, and green `make test` / `make vet`:
 
 ```sh
-./build/tag-release.sh --check-only 1.3.0   # validate without tagging
-./build/tag-release.sh 1.3.0                # create the local annotated tag
-./build/tag-release.sh --push 1.3.0         # create, push main and push the tag
+./build/tag-release.sh --check-only 1.3.1   # validate without tagging
+./build/tag-release.sh 1.3.1                # create the local annotated tag
+./build/tag-release.sh --push 1.3.1         # create, push main and push the tag
 ```
 
-The helper creates `v1.3.0` from `docs/releases/v1.3.0.md`, then either prints
+The helper creates `v1.3.1` from `docs/releases/v1.3.1.md`, then either prints
 the push commands or, with `--push`, pushes to the `github` remote (or `origin`
 when `github` is not configured). Set `LANPARTY_RELEASE_REMOTE` to override it.
 
@@ -210,9 +210,9 @@ notes and all assets, then publish it.
 Manual equivalent:
 
 ```sh
-git tag -a v1.3.0 -m "LAN Party 1.3.0"
+git tag -a v1.3.1 -m "LAN Party 1.3.1"
 git push github main
-git push github v1.3.0
+git push github v1.3.1
 ```
 
 Never move or delete an existing release tag. If a build is wrong, fix it and

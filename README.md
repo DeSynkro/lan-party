@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue.svg" alt="License: GPLv3"></a>
-  <a href="https://github.com/DeSynkro/lan-party/releases"><img src="https://img.shields.io/badge/version-1.3.0-orange.svg" alt="Version 1.3.0"></a>
+  <a href="https://github.com/DeSynkro/lan-party/releases"><img src="https://img.shields.io/badge/version-1.3.1-orange.svg" alt="Version 1.3.1"></a>
   <a href="https://ko-fi.com/desynkro"><img src="https://img.shields.io/badge/Ko--fi-support%20me-ff5e5b?logo=kofi&amp;logoColor=white" alt="Support me on Ko-fi"></a>
 </p>
 
@@ -102,8 +102,8 @@ Download the artifact for your platform and `SHA256SUMS` from [Releases](https:/
 2. Make it executable and run it:
 
    ```sh
-   chmod +x lan-party_1.3.0_linux_amd64.AppImage
-   ./lan-party_1.3.0_linux_amd64.AppImage
+   chmod +x lan-party_1.3.1_linux_amd64.AppImage
+   ./lan-party_1.3.1_linux_amd64.AppImage
    ```
 
 The AppImage uses the system GTK4 runtime and needs FUSE. On Ubuntu 24.04+ install `libfuse2t64`. On Arch install `fuse2`. Without FUSE, run it with `--appimage-extract-and-run`.
@@ -112,11 +112,11 @@ The app keeps its data in `~/.config/lan-party` and `~/.local/share/lan-party`. 
 
 ### Windows portable zip
 
-1. Download `lan-party_1.3.0_windows_amd64.zip` and `SHA256SUMS`.
+1. Download `lan-party_1.3.1_windows_amd64.zip` and `SHA256SUMS`.
 2. Verify the zip in PowerShell. Compare the hash to the Windows zip line in `SHA256SUMS`:
 
    ```powershell
-   Get-FileHash .\lan-party_1.3.0_windows_amd64.zip -Algorithm SHA256
+   Get-FileHash .\lan-party_1.3.1_windows_amd64.zip -Algorithm SHA256
    ```
 
 3. Extract the zip and keep the folder together. Run `lan-party.cmd`.
@@ -129,8 +129,8 @@ There is no Windows installer in 1.3. The console debug build is a separate manu
 
 ### Web host
 
-Download `lan-party-web_1.3.0_linux_amd64.zip` or
-`lan-party-web_1.3.0_linux_arm64.zip`, extract it, and run `native/run.sh`. For
+Download `lan-party-web_1.3.1_linux_amd64.zip` or
+`lan-party-web_1.3.1_linux_arm64.zip`, extract it, and run `native/run.sh`. For
 Docker, use the `docker/` folder in the same zip or the Compose files in
 `server/docker`. See [docs/web-host.md](docs/web-host.md) for the router
 forward, firewall and first-run steps.

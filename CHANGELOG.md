@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.1 — 2026-12-25
+
+- Go 1.27.5 toolchain with the `net/http` fixes for GO-2026-7051 and
+  GO-2026-7052.
+- Updated dbus, x/crypto, x/net, x/sys, x/term and quic-go 0.67.0. gotk4 stays
+  on 0.2.2 to keep the GTK 4.6 baseline.
+- Relay config and host profile writes are atomic and synced; settings and web
+  credentials sync before replacing their file.
+- Port ranges stop at the eight-port cap before expanding.
+- Fuzz tests for invite decoding, invite normalization and port parsing.
+- Weekly scheduled `govulncheck` run, Dependabot for modules, Actions and
+  Docker images, and refreshed CI action pins. The relay image uses busybox
+  1.38.
+- Corrected the native listen and trusted-proxy documentation.
+
+See [docs/releases/v1.3.1.md](docs/releases/v1.3.1.md) for the release notes.
+
 ## 1.3.0 — 2026-11-24
 
 - Host-only web app for a homelab or VPS: the same engine as the desktop host,
