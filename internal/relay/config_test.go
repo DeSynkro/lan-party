@@ -475,3 +475,48 @@ func TestUpdatePublicAddressKeepsIdentityAndPassword(t *testing.T) {
 		t.Fatalf("a failed update changed the config: %q", cfg.PublicAddress)
 	}
 }
+
+func TestSaveConfigAndProfileLeaveNoTemporaryFiles(t *testing.T) {
+	dir := t.TempDir()
+	if _, err := Setup(SetupOptions{
+		Dir:           dir,
+		PublicAddress: "relay.example.net:7443",
+		Password:      "relay password",
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	cfg, err := LoadConfig(ConfigPath(dir))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := SaveConfig(ConfigPath(dir), cfg); err != nil {
+		t.Fatal(err)
+	}
+	profile, err := LoadProfile(ProfilePath(dir))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := SaveProfile(ProfilePath(dir), profile); err != nil {
+		t.Fatal(err)
+	}
+
+	leftover, err := filepath.Glob(filepath.Join(dir, ".*.tmp-*"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(leftover) != 0 {
+		t.Fatalf("temporary files left behind: %v", leftover)
+	}
+	if runtime.GOOS != "windows" {
+		for _, path := range []string{ConfigPath(dir), ProfilePath(dir)} {
+			info, err := os.Stat(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if mode := info.Mode().Perm(); mode != 0o600 {
+				t.Fatalf("%s mode = %o, want 600", path, mode)
+			}
+		}
+	}
+}

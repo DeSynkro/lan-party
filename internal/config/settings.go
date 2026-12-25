@@ -97,8 +97,24 @@ func SaveSettings(p Paths, s Settings) error {
 	}
 
 	tmp := filepath.Join(p.ConfigDir, "settings.json.tmp")
-	if err := os.WriteFile(tmp, append(data, '\n'), 0o600); err != nil {
+	f, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o600)
+	if err != nil {
 		return fmt.Errorf("write settings: %w", err)
+	}
+	if err := f.Chmod(0o600); err != nil {
+		_ = f.Close()
+		return fmt.Errorf("secure settings: %w", err)
+	}
+	if _, err := f.Write(append(data, '\n')); err != nil {
+		_ = f.Close()
+		return fmt.Errorf("write settings: %w", err)
+	}
+	if err := f.Sync(); err != nil {
+		_ = f.Close()
+		return fmt.Errorf("sync settings: %w", err)
+	}
+	if err := f.Close(); err != nil {
+		return fmt.Errorf("close settings: %w", err)
 	}
 	if err := os.Rename(tmp, filepath.Join(p.ConfigDir, "settings.json")); err != nil {
 		return fmt.Errorf("replace settings: %w", err)

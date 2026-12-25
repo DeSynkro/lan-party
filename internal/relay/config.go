@@ -255,6 +255,41 @@ func LoadConfig(path string) (Config, error) {
 	return cfg, nil
 }
 
+// writeSecretFile replaces path atomically with owner-only data.
+func writeSecretFile(path string, data []byte) error {
+	dir := filepath.Dir(path)
+	tmp, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
+	if err != nil {
+		return err
+	}
+	tmpName := tmp.Name()
+	cleanup := func() {
+		_ = tmp.Close()
+		_ = os.Remove(tmpName)
+	}
+	if err := tmp.Chmod(0o600); err != nil {
+		cleanup()
+		return err
+	}
+	if _, err := tmp.Write(data); err != nil {
+		cleanup()
+		return err
+	}
+	if err := tmp.Sync(); err != nil {
+		cleanup()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		_ = os.Remove(tmpName)
+		return err
+	}
+	if err := os.Rename(tmpName, path); err != nil {
+		_ = os.Remove(tmpName)
+		return err
+	}
+	return nil
+}
+
 // SaveConfig writes the relay config owner-only.
 func SaveConfig(path string, cfg Config) error {
 	if err := cfg.validate(); err != nil {
@@ -267,10 +302,10 @@ func SaveConfig(path string, cfg Config) error {
 	if err != nil {
 		return fmt.Errorf("encode relay config: %w", err)
 	}
-	if err := os.WriteFile(path, append(data, '\n'), 0o600); err != nil {
+	if err := writeSecretFile(path, append(data, '\n')); err != nil {
 		return fmt.Errorf("write relay config: %w", err)
 	}
-	return os.Chmod(path, 0o600)
+	return nil
 }
 
 // SaveProfile writes the host profile owner-only.
@@ -285,10 +320,10 @@ func SaveProfile(path string, profile HostProfile) error {
 	if err != nil {
 		return fmt.Errorf("encode host profile: %w", err)
 	}
-	if err := os.WriteFile(path, append(data, '\n'), 0o600); err != nil {
+	if err := writeSecretFile(path, append(data, '\n')); err != nil {
 		return fmt.Errorf("write host profile: %w", err)
 	}
-	return os.Chmod(path, 0o600)
+	return nil
 }
 
 // SetPassword changes the relay password without rotating the identity. The
