@@ -1,0 +1,44 @@
+version: 2
+
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      go-modules:
+        patterns:
+          - "*"
+    ignore:
+      # gotk4 0.3 and newer target a newer GTK than the Ubuntu 22.04 / GTK 4.6
+      # baseline the desktop app still supports.
+      - dependency-name: "github.com/diamondburned/gotk4/pkg"
+        versions:
+          - ">=0.3.0"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "docker"
+    directory: "/server/docker"
+    schedule:
+      interval: "monthly"
+    groups:
+      web-image:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "docker"
+    directory: "/relay/docker"
+    schedule:
+      interval: "monthly"
+    groups:
+      relay-image:
+        patterns:
+          - "*"
